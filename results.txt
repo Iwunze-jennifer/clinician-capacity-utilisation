@@ -1,0 +1,59 @@
+
+1. Average booked length, read off the slot table
+-----------------------------------------------------------
+service             rows_counted   avg_booked_mins_naive
+ADHD Assessment     8671           96.5                 
+ADHD Follow-up      4230           38.7                 
+Autism Assessment   7591           125.9                
+Medication Review   8450           38.5                 
+Therapy Session     8118           67.3                 
+Titration Review    6128           67.2                 
+
+2. The same thing, read at appointment grain
+----------------------------------------------------------
+service             appointments   avg_booked_mins_true
+ADHD Assessment     2734           95.1                
+ADHD Follow-up      3618           35.1                
+Autism Assessment   1823           124.9               
+Medication Review   7257           34.9                
+Therapy Session     3729           65.3                
+Titration Review    2819           65.2                
+
+3. The size of the error
+------------------------------------------------------------------------------------------------------------
+service             avg_booked_mins_naive   avg_booked_mins_true   overstatement_mins   overstatement_pct
+ALL SERVICES        75.0                    58.9                   16.1                 27.3             
+ADHD Follow-up      38.7                    35.1                   3.6                  10.3             
+Medication Review   38.5                    34.9                   3.6                  10.3             
+Therapy Session     67.3                    65.3                   2.0                  3.1              
+Titration Review    67.2                    65.2                   2.0                  3.1              
+ADHD Assessment     96.5                    95.1                   1.4                  1.5              
+Autism Assessment   125.9                   124.9                  1.0                  0.8              
+
+4. Median beside mean on delivered length
+--------------------------------------------------------------------------------------------------------------------------------
+service             attended   booked_mins   median_actual_mins   mean_actual_mins   median_minus_mean   median_pct_of_booked
+Titration Review    2314       65.2          29.0                 29.4               -0.4                44.5                
+Medication Review   6012       35.0          26.0                 25.9               0.1                 74.2                
+ADHD Follow-up      2946       35.1          27.0                 27.6               -0.6                76.9                
+Therapy Session     3053       65.2          55.0                 50.8               4.2                 84.3                
+ADHD Assessment     2240       95.1          85.0                 84.9               0.1                 89.4                
+Autism Assessment   1495       124.8         114.0                118.8              -4.8                91.4                
+
+5. Utilisation three ways, by month
+----------------------------------------------------------------------------------------------------------------
+month     hours_offered   hours_booked   hours_kept   hours_delivered   pct_booked   pct_kept   pct_delivered
+2026-01   4352.0          3293.0         2672.0       2075.0            75.7         61.4       47.7         
+2026-02   4352.0          3343.0         2710.0       2086.0            76.8         62.3       47.9         
+2026-03   4752.0          3675.0         3016.0       2353.0            77.3         63.5       49.5         
+2026-04   4864.0          3705.0         3038.0       2364.0            76.2         62.4       48.6         
+2026-05   4528.0          3426.0         2814.0       2213.0            75.7         62.1       48.9         
+2026-06   4768.0          3646.0         3059.0       2384.0            76.5         64.2       50.0         
+2026-07   672.0           506.0          417.0        325.0             75.3         62.0       48.4         
+
+6. Where the diary time goes in total
+--------------------------------------------------------------------------------------------------------
+hours_offered   hours_never_booked   hours_booked_then_lost   hours_booked_not_used   hours_delivered
+28288.0         6694.0               3870.0                   3923.0                  13801.0        
+
+charts written to /home/claude/projects/clinician-capacity-utilisation/charts
